@@ -1,0 +1,20 @@
+\documentclass[border=1pt]{standalone}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}[line join=round, line cap=round]
+  \def\R{1.0}
+  % dome
+  \fill[cyan!12] (-\R,0) arc[start angle=180, end angle=0, radius=\R] -- cycle;
+  \begin{scope}
+    \clip (-\R,0) arc[start angle=180, end angle=0, radius=\R] -- cycle;
+    \foreach \y in {0.3,0.6,0.85} \draw[cyan!45!gray, line width=0.9pt] (-\R,\y) -- (\R,\y);
+    \foreach \x in {-0.65,-0.05,0.55} \draw[cyan!45!gray, line width=0.9pt] (\x,0) -- (\x,0.3);
+    \foreach \x in {-0.35,0.25,0.8}   \draw[cyan!45!gray, line width=0.9pt] (\x,0.3) -- (\x,0.6);
+    \foreach \x in {-0.4,0.35}        \draw[cyan!45!gray, line width=0.9pt] (\x,0.6) -- (\x,0.85);
+  \end{scope}
+  % door
+  \fill[blue!30!gray!80!black] (-0.3,0) -- (-0.3,0.18) arc[start angle=180, end angle=0, radius=0.3] -- (0.3,0) -- cycle;
+  \draw[blue!50!gray, line width=1.4pt] (-\R,0) arc[start angle=180, end angle=0, radius=\R];
+  \draw[blue!50!gray, line width=1.4pt] (-\R-0.12,0) -- (\R+0.12,0);
+\end{tikzpicture}
+\end{document}
