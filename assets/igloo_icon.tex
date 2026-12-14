@@ -1,64 +1,63 @@
 \documentclass[border=3pt]{standalone}
 \usepackage{tikz}
-\definecolor{ink}{HTML}{3B2A33}
-\definecolor{joint}{HTML}{B9DDF2}
-\definecolor{icebody}{HTML}{FBFEFF}
-\definecolor{iceshade}{HTML}{D6ECF8}
-\definecolor{flagc}{HTML}{E8743B}
-\definecolor{cheek}{HTML}{F7A1A8}
-\definecolor{hole}{HTML}{5E87B5}
-\definecolor{holein}{HTML}{8FB2D6}
+\definecolor{ink}{HTML}{1F3A5F}
+\definecolor{iceA}{HTML}{E9F7FD}
+\definecolor{iceB}{HTML}{A9D8F0}
+\definecolor{joint}{HTML}{7FBCE0}
+\definecolor{snow}{HTML}{FFFFFF}
+\definecolor{door}{HTML}{2D5B8A}
+\definecolor{doorin}{HTML}{4A7DB0}
+\definecolor{cheek}{HTML}{F5A3B5}
+\definecolor{panel}{HTML}{E8743B}
 \begin{document}
 \begin{tikzpicture}[line cap=round, line join=round]
-  % dome outline: rounded, slightly taller than a half circle
-    % soft shadow on the ground
-  \fill[hole, opacity=0.18] (0.15,-0.08) ellipse (1.35 and 0.13);
-  % dome body with gentle shading (lighter top-left)
-  \shade[inner color=white, outer color=iceshade] (-1.2,0.05) .. controls (-1.25,1.20) and (-0.75,1.72) .. (0,1.72) .. controls (0.75,1.72) and (1.25,1.20) .. (1.2,0.05)
-            .. controls (0.6,-0.12) and (-0.6,-0.12) .. (-1.2,0.05) -- cycle;
+  % back half of the orbit (behind the dome)
+  \draw[joint, line width=1.4pt, dash pattern=on 2pt off 3pt] (1.40,1.55) arc[start angle=0, end angle=180, x radius=1.25, y radius=0.30];
+  % ground shadow
+  \fill[ink, opacity=0.12] (0,-0.02) ellipse (1.45 and 0.12);
+  % dome: symmetric half-ellipse
+  \shade[top color=iceA, bottom color=iceB] (-1.3,0) arc[start angle=180, end angle=0, x radius=1.3, y radius=1.35] -- cycle;
   \begin{scope}
-    \clip (-1.2,0.05) .. controls (-1.25,1.20) and (-0.75,1.72) .. (0,1.72) .. controls (0.75,1.72) and (1.25,1.20) .. (1.2,0.05)
-            .. controls (0.6,-0.12) and (-0.6,-0.12) .. (-1.2,0.05) -- cycle;
-    \shade[inner color=white, outer color=iceshade] (-0.45,1.1) circle (1.9);
-    % rows of ice blocks (curved, following the dome)
-    \foreach \y/\w in {0.40/1.26, 0.82/1.18, 1.22/0.98, 1.52/0.66} {
-      \draw[joint, line width=1.6pt] (-\w,\y) .. controls ({-0.4*\w},{\y-0.10}) and ({0.4*\w},{\y-0.10}) .. (\w,\y);
-    }
-    % vertical joints, staggered
-    \foreach \x in {-0.72,-0.05,0.62} \draw[joint, line width=1.6pt] (\x,-0.1) -- ({\x*1.02},0.32);
-    \foreach \x in {-0.42,0.28,0.95} \draw[joint, line width=1.6pt] (\x,0.33) -- ({\x*0.98},0.74);
-    \foreach \x in {-0.78,-0.08,0.58} \draw[joint, line width=1.6pt] (\x,0.75) -- ({\x*0.9},1.14);
-    \foreach \x in {-0.32,0.36} \draw[joint, line width=1.6pt] (\x,1.15) -- ({\x*0.8},1.44);
+    \clip (-1.3,0) arc[start angle=180, end angle=0, x radius=1.3, y radius=1.35] -- cycle;
+    % ice-block rows (straight, front view) and staggered joints
+    \foreach \y in {0.36,0.72,1.04} \draw[joint, line width=1.5pt] (-1.4,\y) -- (1.4,\y);
+    \foreach \x in {-1.0,-0.35,0.35,1.0} \draw[joint, line width=1.5pt] (\x,0) -- (\x,0.36);
+    \foreach \x in {-0.68,0,0.68} \draw[joint, line width=1.5pt] (\x,0.36) -- (\x,0.72);
+    \foreach \x in {-1.0,-0.35,0.35,1.0} \draw[joint, line width=1.5pt] (\x,0.72) -- (\x,1.04);
+    % snow cap with wavy drips
+    \fill[snow] (-1.4,1.5) -- (-1.4,0.98) .. controls (-1.1,0.92) and (-0.95,1.12) .. (-0.75,1.05)
+      .. controls (-0.6,0.98) and (-0.55,0.84) .. (-0.40,0.90) .. controls (-0.25,0.96) and (-0.2,1.10) .. (0.0,1.06)
+      .. controls (0.2,1.02) and (0.25,0.88) .. (0.45,0.93) .. controls (0.62,0.98) and (0.7,1.12) .. (0.92,1.06)
+      .. controls (1.1,1.0) and (1.2,0.95) .. (1.4,0.98) -- (1.4,1.5) -- cycle;
   \end{scope}
-  % entrance tunnel (front-right)
-    \shade[top color=white, bottom color=iceshade] (0.12,-0.10) -- (0.12,0.30) .. controls (0.12,0.72) and (0.98,0.72) .. (0.98,0.30) -- (0.98,-0.12)
-              .. controls (0.7,-0.16) and (0.4,-0.15) .. (0.12,-0.10) -- cycle;
-  \begin{scope}
-    \clip (0.12,-0.10) -- (0.12,0.30) .. controls (0.12,0.72) and (0.98,0.72) .. (0.98,0.30) -- (0.98,-0.12)
-              .. controls (0.7,-0.16) and (0.4,-0.15) .. (0.12,-0.10) -- cycle;
-    \draw[joint, line width=1.4pt] (0.12,0.28) -- (0.98,0.28);
-    \draw[joint, line width=1.4pt] (0.20,0.52) -- (0.90,0.52);
+  \draw[ink, line width=2.4pt] (-1.3,0) arc[start angle=180, end angle=0, x radius=1.3, y radius=1.35] -- cycle;
+  % central round door (front view)
+  \fill[door] (-0.32,0) -- (-0.32,0.12) arc[start angle=180, end angle=0, radius=0.32] -- (0.32,0) -- cycle;
+  \fill[doorin] (-0.18,0) -- (-0.18,0.10) arc[start angle=180, end angle=0, radius=0.18] -- (0.18,0) -- cycle;
+  \draw[ink, line width=2.2pt] (-0.32,0) -- (-0.32,0.12) arc[start angle=180, end angle=0, radius=0.32] -- (0.32,0);
+  % face: happy closed eyes, small open smile, cheeks
+  \fill[ink] (-0.50,0.810) ellipse (0.085 and 0.12);
+  \fill[ink] (0.50,0.810) ellipse (0.085 and 0.12);
+  \fill[white] (-0.475,0.860) circle (0.035);
+  \fill[white] (0.525,0.860) circle (0.035);
+  \fill[ink] (-0.16,0.720) .. controls (-0.14,0.550) and (0.14,0.550) .. (0.16,0.720) -- cycle;
+  \fill[cheek] (-0.09,0.615) .. controls (-0.05,0.660) and (0.05,0.660) .. (0.09,0.615) .. controls (0.05,0.585) and (-0.05,0.585) .. (-0.09,0.615) -- cycle;
+  \fill[cheek, opacity=0.9] (-0.72,0.650) ellipse (0.12 and 0.07);
+  \fill[cheek, opacity=0.9] (0.72,0.650) ellipse (0.12 and 0.07);
+  % tiny satellite orbiting (remote sensing!): front half of the orbit
+  \draw[joint, line width=1.4pt, dash pattern=on 2pt off 3pt] (-1.10,1.55) arc[start angle=180, end angle=360, x radius=1.25, y radius=0.30];
+  \begin{scope}[shift={(1.22,1.78)}, rotate=-20]
+    \fill[panel] (-0.36,-0.07) rectangle (-0.12,0.07);
+    \fill[panel] (0.12,-0.07) rectangle (0.36,0.07);
+    \draw[ink, line width=1.2pt] (-0.36,-0.07) rectangle (-0.12,0.07) (0.12,-0.07) rectangle (0.36,0.07);
+    \draw[ink, line width=1.0pt] (-0.24,-0.07) -- (-0.24,0.07) (0.24,-0.07) -- (0.24,0.07);
+    \draw[ink, line width=1.4pt] (-0.12,0) -- (0.12,0);
+    \fill[white] (-0.09,-0.09) rectangle (0.09,0.09);
+    \draw[ink, line width=1.4pt] (-0.09,-0.09) rectangle (0.09,0.09);
   \end{scope}
-  % door
-  \fill[hole] (0.33,-0.12) -- (0.33,0.22) .. controls (0.33,0.50) and (0.77,0.50) .. (0.77,0.22) -- (0.77,-0.14) -- cycle;
-  \fill[holein] (0.58,-0.13) -- (0.58,0.34) .. controls (0.66,0.33) and (0.77,0.30) .. (0.77,0.22) -- (0.77,-0.14) -- cycle;
-  \draw[ink, line width=2.2pt] (0.33,-0.12) -- (0.33,0.22) .. controls (0.33,0.50) and (0.77,0.50) .. (0.77,0.22) -- (0.77,-0.14);
-  \draw[ink, line width=2.4pt] (0.12,-0.10) -- (0.12,0.30) .. controls (0.12,0.72) and (0.98,0.72) .. (0.98,0.30) -- (0.98,-0.12);
-  % dome outline on top
-  \draw[ink, line width=2.6pt] (-1.2,0.05) .. controls (-1.25,1.20) and (-0.75,1.72) .. (0,1.72) .. controls (0.75,1.72) and (1.25,1.20) .. (1.2,0.05);
-  \draw[ink, line width=2.6pt] (-1.2,0.05) .. controls (-0.9,-0.04) and (-0.4,-0.10) .. (0.12,-0.10);
-  \draw[ink, line width=2.6pt] (0.98,-0.12) .. controls (1.06,-0.10) and (1.14,-0.05) .. (1.2,0.05);
-  % face
-  \fill[ink] (-0.72,0.56) circle (0.13);
-  \fill[ink] (-0.22,0.56) circle (0.13);
-  \fill[white] (-0.685,0.605) circle (0.045);
-  \fill[white] (-0.185,0.605) circle (0.045);
-  \fill[cheek, opacity=0.85] (-0.90,0.37) ellipse (0.11 and 0.065);
-  \fill[cheek, opacity=0.85] (-0.04,0.37) ellipse (0.11 and 0.065);
-  \draw[ink, line width=2.0pt] (-0.58,0.41) .. controls (-0.54,0.30) and (-0.40,0.30) .. (-0.36,0.41);
-  % flag on top
-  \draw[ink, line width=2.2pt] (0.08,1.71) -- (0.08,2.22);
-  \fill[flagc] (0.10,2.21) -- (0.48,2.07) -- (0.10,1.93) -- cycle;
-  \draw[ink, line width=1.6pt] (0.10,2.21) -- (0.48,2.07) -- (0.10,1.93);
+  % sparkles
+  \foreach \p/\r in {(-1.45,1.25)/0.06,(-1.15,1.6)/0.04} {
+    \fill[joint] \p ++(0,\r) -- ++(0.3*\r,-0.7*\r) -- ++(0.7*\r,-0.3*\r) -- ++(-0.7*\r,-0.3*\r)
+      -- ++(-0.3*\r,-0.7*\r) -- ++(-0.3*\r,0.7*\r) -- ++(-0.7*\r,0.3*\r) -- ++(0.7*\r,0.3*\r) -- cycle; }
 \end{tikzpicture}
 \end{document}
