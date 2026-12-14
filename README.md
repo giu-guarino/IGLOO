@@ -1,4 +1,4 @@
-# <img src="assets/igloo.png" height="44" align="center" alt="igloo"> IGLOO
+# <img src="assets/igloo_title.png" height="58" align="center" alt="igloo"> IGLOO
 
 **What from Tokens, Where from Pixels: A Lightweight Image-Guided Segmentation Head for Frozen Geospatial Foundation Models**
 
