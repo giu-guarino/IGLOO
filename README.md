@@ -44,7 +44,7 @@ The table reports test results in %, averaged over 7 multispectral datasets (lan
 | Boxes2Pixels† | 5.95 | 5.1 | 61.1 | 27.1 | 2.9 |
 | ViTMatte† | 2.96 | 15.5 | 61.2 | 28.9 | 3.2 |
 | U-Net (from scratch, no GFM) | 34.5 | 131.4 | 60.8 | 29.8 | 3.2 |
-| **IGLOO (ours)** | **1.14** | 2.8 | **62.5** | **31.5** | **1.4** |
+| **IGLOO (ours)** | 1.14 | 2.8 | **62.5** | **31.5** | **1.4** |
 
 † Image-aware decoders, adapted to a frozen encoder.
 
