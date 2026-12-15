@@ -1,6 +1,6 @@
 # <img src="assets/igloo_title.png" height="50" align="top" alt="igloo"> IGLOO
 
-**What from Tokens, Where from Pixels: A Lightweight Image-Guided Segmentation Head for Frozen Geospatial Foundation Models**
+**What from Tokens, Where from Pixels: A Lightweight Image-Guided Segmentation Head for Geospatial Foundation Models**
 
 *Anonymous submission. Code release for review.*
 
