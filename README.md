@@ -4,7 +4,7 @@
 
 *Anonymous submission. Code release for review.*
 
-IGLOO (*Image-Guided Lightweight Overlay for Off-the-shelf models*) is a segmentation head for (frozen) foundation-model encoders. It takes **what** is in a region from the encoder tokens and **where** the boundary lies from the pixels. Every pixel is classified at the input resolution, and logits are never interpolated.
+IGLOO (*Image-Guided Lightweight Overlay for Off-the-shelf models*) is a segmentation head for foundation-model encoders. It takes **what** is in a region from the encoder tokens and **where** the boundary lies from the pixels. Every pixel is classified at the input resolution, and logits are never interpolated.
 
 - **Plug-and-play:** works with any encoder that returns token maps (ViTs with patch 8, 16 or 32, multispectral or RGB). The encoder stays frozen; only the head (about 1.1 M parameters) is trained.
 - **All bands, even unseen ones:** the image branch reads every band of the input, including those the encoder was never pre-trained on (e.g. NIR/SWIR for an RGB model).
