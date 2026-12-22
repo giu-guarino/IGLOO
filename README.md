@@ -141,20 +141,6 @@ tests/          shape, size and gradient tests
 assets/         architecture figure and igloo icon (TikZ sources: igloo_icon.tex)
 ```
 
-## Citation
-
-```bibtex
-@misc{guarino2026tokenspixelslightweightimageguided,
-      title={What from Tokens, Where from Pixels: A Lightweight Image-Guided Segmentation Head for Geospatial Foundation Models}, 
-      author={Giuseppe Guarino and Cássio F. Dantas and Roberto Interdonato and Raffaele Gaetano and Matteo Ciotola and Dino Ienco},
-      year={2026},
-      eprint={2612.32332},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2612.32332}, 
-}
-```
-
 ## License
 
 This code is released under the [MIT License](LICENSE).
